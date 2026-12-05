@@ -25,3 +25,5 @@ jobs:
         run: python -I research_grade.py
       - name: the code matches its release manifest (no unrecorded drift, no unlisted code file)
         run: python -I verify_release.py RELEASE_MANIFEST_0.2.2-post4.json
+      - name: the bare command checks the current manifest too (a stale default turns this red)
+        run: python -I verify_release.py

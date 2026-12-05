@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """verify_release.py -- the code on this branch must match the release manifest it claims to be.
 
-    python -I verify_release.py RELEASE_MANIFEST_0.2.2-post2.json
+    python -I verify_release.py                 # the current manifest, named in CURRENT below
+    python -I verify_release.py RELEASE_MANIFEST_0.2.2-post2.json   # or any earlier one, by name
 
 Added 2026-11-07 after the CL1 change (214fe07) left receipts.py and a new test matching no release manifest for
 three days with nothing noticing; Cipher asked what would stop it happening again. Every file the manifest lists must
@@ -15,6 +16,11 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# The manifest a bare `python -I verify_release.py` checks. 2026-12-05 (improvement loop, Codex finding C6): this
+# default still named the post2 manifest after post3 and post4 replaced it, so the bare command reported 3
+# problems on a tree that matched its current manifest. CI now runs the bare command as well as the named one,
+# so a default left behind by the next manifest turns CI red.
+CURRENT = "RELEASE_MANIFEST_0.2.2-post4.json"
 
 
 def sha(path):
@@ -47,4 +53,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or ["RELEASE_MANIFEST_0.2.2-post2.json"]))
+    sys.exit(main(sys.argv[1:] or [CURRENT]))
