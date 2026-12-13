@@ -15,6 +15,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: flinch synthetic suite
         run: python -B research/flinch/test_flinch.py
+      - name: offline detector walkthrough
+        run: python -I -B examples/test_detector_walkthrough.py
       - name: receipt-chain concurrency (CL1)
         run: python -B research/flinch/test_cl1_concurrent.py
       - name: a blank pre-registration is refused; an action is recorded before it runs (K11)
