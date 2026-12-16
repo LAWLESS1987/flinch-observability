@@ -35,6 +35,22 @@
    "tombstones": [
     "FL-PERM-2026-12-16"
    ]
+  },
+  {
+   "id": "FO-PERM-2",
+   "claim": "The separate integer comparison agrees with the rational reference on the separated groups.",
+   "source": "README.md",
+   "exact": "The Python snippet prints `2 70 1/35`.",
+   "reproduce": "python -I examples/test_permutation_exact.py",
+   "reproduction_status": "custodian-run",
+   "limits": "Exhaustive comparison of supplied values for two exchangeable groups within the stated size limits. No reconstruction of rounded inputs.",
+   "data": [
+    "examples/permutation_exact.json",
+    "examples/permutation_record.json"
+   ],
+   "tombstones": [
+    "FL-PERM-2026-12-16"
+   ]
   }
  ]
 }

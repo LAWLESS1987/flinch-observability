@@ -56,6 +56,35 @@ was reproduced, including the discrepancies. The input columns use strings to pr
 `flinch-unit-tolerance-as-written-2026-12-16` preserves it at `85b9de915`. No released file or recorded run
 has been rewritten. The comparison covers the exhaustive path only. It establishes no effect on a study.
 
+### Check a comparison without changing the released result
+
+For a small, two-sided test of the difference in means, run `python -I examples/permutation_exact.py`.
+To check your own two lists, start Python at the repository root and use
+
+```python
+from examples.permutation_exact import exact_tail
+
+result = exact_tail([1, 2, 3, 4], [5, 6, 7, 8])
+print(result.hits, result.total, result.probability)
+```
+
+The Python snippet prints `2 70 1/35`. The command-line example labels the same three values.
+Each allocation of positions counts once, even when values repeat.
+The tail includes ties. This assumes group labels are exchangeable under the null hypothesis.
+Paired, time-dependent or clustered observations may need a different permutation design.
+
+The check uses integer arithmetic on the **supplied values**. An integer offset of `2**55` leaves
+these integers distinct. Converting the shifted values to floats first can collapse them into ties.
+The check cannot reconstruct a decimal or a difference already lost before input.
+
+Supply two nonempty lists of built-in integers of at most 4,096 bits or finite floats. Booleans are
+excluded. There can be at most 32 observations in total and at most 20,000 allocations. For instance,
+16 against 16 exceeds the allocation cap. The function raises an exception instead of sampling.
+
+Run `python -I examples/test_permutation_exact.py` to compare the [companion rows](examples/permutation_exact.json)
+with the independent reference and check invalid inputs, limits and transformations. Keep the historical
+and companion results separate when reporting a discrepancy. Neither changes the detector.
+
 ## What is already built
 
 The instrument includes source-preserving transcript ingestion, corpus locks, a deterministic lexical candidate detector, matched-control packet generation, blinded coder packets, agreement/statistical tools, pre-registration checks, and append-only audit receipts. These are components for conducting a study; they do not constitute a completed study. The tool does not collect live model conversations automatically.
