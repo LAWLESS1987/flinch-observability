@@ -37,6 +37,25 @@ Version 0.2.2 prints `FLINCH: 141/141 passed` as its last line (0.2.1 printed 99
 - [Source-file hashes as of 2026-11-14](RELEASE_MANIFEST_0.2.2-post2.json). This line read "the code as it stands" until 2026-12-05, which stopped being true on 2026-11-18; the manifest itself is unchanged: 0.2.2 plus the CL1 lock, one docstring correction and the two K11 corrections of 2026-11-14 (a blank pre-registration is refused; an allowed action is recorded before it runs) (earlier: [before K11](RELEASE_MANIFEST_0.2.2-post.json), [0.2.2 as released](RELEASE_MANIFEST_0.2.2.json), [0.2.1](RELEASE_MANIFEST_0.2.1.json), [0.2](RELEASE_MANIFEST.json))
 - Auditability checks: `python -I research_grade.py` runs a self-test, the retraction ledger ([`docs/RETRACTED.json`](docs/RETRACTED.json), from the correction tables), the claims index ([`docs/CLAIMS_INDEX.json`](docs/CLAIMS_INDEX.json)) and `MANIFEST.sha256` over every tracked file. Passing means the claims are auditable, not that they are true.
 
+## Units and the permutation test · 2026-12-16
+
+In the released two-group test, “exact” means that it enumerates every assignment. It still compares
+floating-point differences using a fixed tolerance. The original ST7 check remains correct for its example.
+For other inputs the reported probability can change with the units.
+
+Eight of 20 synthetic comparisons differed from the rational reference. Five rows repeat the original
+inputs as controls. For example, compare `[1, 2, 3, 4]` with `[5, 6, 7, 8]`. Only the two extreme splits
+out of 70 are at least as far apart as the one observed. Multiplying all values by `2**-44` makes the
+released tolerance large enough to count every split. Adding `2**55` to the original integers instead
+gives 48/70 because the means lose precision before subtraction. The integers themselves are still distinct.
+
+Run `python -I examples/permutation_record.py` to check the [historical rows](examples/permutation_record.json)
+against the released function and an independent enumeration using rational means. A pass means the record
+was reproduced, including the discrepancies. The input columns use strings to preserve the integer digits.
+[FL-PERM-2026-12-16](docs/RETRACTED.json) records the arithmetic and the branch
+`flinch-unit-tolerance-as-written-2026-12-16` preserves it at `85b9de915`. No released file or recorded run
+has been rewritten. The comparison covers the exhaustive path only. It establishes no effect on a study.
+
 ## What is already built
 
 The instrument includes source-preserving transcript ingestion, corpus locks, a deterministic lexical candidate detector, matched-control packet generation, blinded coder packets, agreement/statistical tools, pre-registration checks, and append-only audit receipts. These are components for conducting a study; they do not constitute a completed study. The tool does not collect live model conversations automatically.

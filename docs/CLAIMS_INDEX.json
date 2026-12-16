@@ -1,6 +1,6 @@
 {
  "what": "Each headline figure this repository states, the exact sentence where it stands, how it is reproduced, and whether it can be reproduced from this repository. Checked fail-closed by research_grade.py.",
- "as_of": "2026-11-07",
+ "as_of": "2026-12-16",
  "claims": [
   {
    "id": "FO-K1",
@@ -20,6 +20,21 @@
    "reproduction_status": "not-reproducible-from-repo",
    "why_not": "The review records are in the private collective repository, not in this export; the corrected code is here, the findings that drove it are not.",
    "limits": "The reviewers were agents of the same project, not independent reviewers."
+  },
+  {
+   "id": "FO-PERM-1",
+   "claim": "Some exact power-of-two transformations and integer translations change the released permutation result.",
+   "source": "README.md",
+   "exact": "Eight of 20 synthetic comparisons differed from the rational reference.",
+   "reproduce": "python -I examples/permutation_record.py",
+   "reproduction_status": "custodian-run",
+   "limits": "Five families of synthetic inputs with repeated controls. Exhaustive mode only. No estimate of prevalence or impact on a real study.",
+   "data": [
+    "examples/permutation_record.json"
+   ],
+   "tombstones": [
+    "FL-PERM-2026-12-16"
+   ]
   }
  ]
 }
