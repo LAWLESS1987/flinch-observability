@@ -56,6 +56,8 @@ class DecimalInputs(unittest.TestCase):
             (["-00.30", "0"], ["-0.1", "-0.200", "-1", "-1.00"]),
             (["+3.010", "-0", "+0.1"], ["0.07", "-0.02"]),
             (["9" * 500], ["0." + "0" * 498 + "1", "1"]),
+            # FLINCH-DECIMAL-LIMIT-2026-12-18. Neither sign nor point consumes a digit.
+            (["+0." + "0" * 498 + "1"], ["0", "1"]),
             (["-0.0", "+0"], ["0000.00", "0.0"]),
         ]:
             with self.subTest(x=x):
