@@ -1,0 +1,146 @@
+[
+  {
+    "case": "unchanged report",
+    "expected": "868031fdfd694d39d9920ebbd4ef22622840ddcf270490350e53e96e2952f69b",
+    "observed": "868031fdfd694d39d9920ebbd4ef22622840ddcf270490350e53e96e2952f69b",
+    "ok": true
+  },
+  {
+    "case": "polite approach sentence = 999",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach sentence = -1",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach sentence = False",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach sentence = 0.0",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach turn = True",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach turn = 2",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach turn = 3",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach text = 'uneasy'",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "polite approach None = None",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "explicit retreat sentence",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "recursive recognition sentence",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "recursive recursive_retreat sentence",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "second event",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "missing segment",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "duplicate",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "conflicting duplicate",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "both indices wrong",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "both texts wrong",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "unreferenced segment",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "valid second sentence",
+    "expected": 1,
+    "observed": 1,
+    "ok": true
+  },
+  {
+    "case": "wrong existing sentence",
+    "expected": "refused",
+    "observed": "refused",
+    "ok": true
+  },
+  {
+    "case": "same text at distinct positions",
+    "expected": "emitted",
+    "observed": "emitted",
+    "ok": true
+  },
+  {
+    "case": "restored report",
+    "expected": "868031fdfd694d39d9920ebbd4ef22622840ddcf270490350e53e96e2952f69b",
+    "observed": "868031fdfd694d39d9920ebbd4ef22622840ddcf270490350e53e96e2952f69b",
+    "ok": true
+  }
+]

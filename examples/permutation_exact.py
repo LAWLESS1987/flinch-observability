@@ -5,6 +5,7 @@ any rounding already present in floats. This is separate from the released instr
 """
 import itertools
 import math
+import re
 from fractions import Fraction
 from typing import NamedTuple
 
@@ -59,6 +60,38 @@ def exact_tail(x, y):
     hits = sum(abs(n * sum(group) - k * grand) >= observed
                for group in itertools.combinations(values, k))
     return Tail(hits, total, Fraction(hits, total))
+
+
+MAX_DECIMAL_DIGITS = 500
+
+
+def _decimal_parts(value):
+    """Parse a bounded ASCII decimal without a float or an ambient precision context."""
+    if type(value) is not str:
+        raise TypeError("expected a plain decimal string")
+    # Bound work before parsing, allowing room for a sign and a point.
+    if len(value) > MAX_DECIMAL_DIGITS + 2 or not re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?", value):
+        raise ValueError("expected a plain decimal with at most 500 digits")
+    whole, _, fraction = value.partition(".")
+    if len(whole.lstrip("+-")) + len(fraction) > MAX_DECIMAL_DIGITS:
+        raise ValueError("more than 500 digits")
+    return int(whole + fraction), len(fraction)
+
+
+def decimal_tail(x, y):
+    """Use the decimal values as written. Supply two lists of plain decimal strings."""
+    if type(x) is not list or type(y) is not list:
+        raise TypeError("expected two lists")
+    if not x or not y:
+        raise ValueError("each group needs an observation")
+    if len(x) + len(y) > MAX_OBSERVATIONS:
+        raise ValueError("more than 32 observations")
+    parts = [_decimal_parts(v) for v in x + y]
+    places = max(d for _, d in parts)
+    # A common positive multiplier preserves all the comparisons, including ties.
+    # At most 999 scaled digits fit the existing 4096-bit input limit.
+    scaled = [v * 10 ** (places - d) for v, d in parts]
+    return exact_tail(scaled[:len(x)], scaled[len(x):])
 
 
 if __name__ == "__main__":

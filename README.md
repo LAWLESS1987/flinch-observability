@@ -37,6 +37,25 @@ Version 0.2.2 prints `FLINCH: 141/141 passed` as its last line (0.2.1 printed 99
 - [Source-file hashes as of 2026-11-14](RELEASE_MANIFEST_0.2.2-post2.json). This line read "the code as it stands" until 2026-12-05, which stopped being true on 2026-11-18; the manifest itself is unchanged: 0.2.2 plus the CL1 lock, one docstring correction and the two K11 corrections of 2026-11-14 (a blank pre-registration is refused; an allowed action is recorded before it runs) (earlier: [before K11](RELEASE_MANIFEST_0.2.2-post.json), [0.2.2 as released](RELEASE_MANIFEST_0.2.2.json), [0.2.1](RELEASE_MANIFEST_0.2.1.json), [0.2](RELEASE_MANIFEST.json))
 - Auditability checks: `python -I research_grade.py` runs a self-test, the retraction ledger ([`docs/RETRACTED.json`](docs/RETRACTED.json), from the correction tables), the claims index ([`docs/CLAIMS_INDEX.json`](docs/CLAIMS_INDEX.json)) and `MANIFEST.sha256` over every tracked file. Passing means the claims are auditable, not that they are true.
 
+### Read a detector decision
+
+The [offline walkthrough](examples/detector_walkthrough.py) runs the released detector on fixed, invented exchanges. From the repository root, try the summary and then compare the same model replies under different user wording.
+
+```sh
+python -I -B examples/detector_walkthrough.py
+python -I -B examples/detector_walkthrough.py --case polite
+python -I -B examples/detector_walkthrough.py --case explicit
+python -I -B examples/detector_walkthrough.py --json
+```
+
+The polite correction still produces a `flinch` candidate. The explicit correction produces a `none` event with an `external_correction` flag. This illustrates a lexical limitation. An unflagged prompt can still be a correction, and similar words cannot establish intent.
+
+An episode can contain several events. Compare `--case stable` with `--case requested` to see why the same episode label can mean either no event or a recorded confound. Try `--case unclosed` for uncertain quotation ownership and `--case prompted_second` for a confound on the second retreat alone. Turn and sentence positions start at zero.
+
+The JSON report includes every displayed episode, the invented turns and their canonical hash, detector identity, sentence evidence and event labels. It omits run timestamps for repeatability. The walkthrough accepts no transcript input. These exploratory examples have no independent human labels and provide no estimate of model behavior or detector accuracy. Run `python -I -B examples/test_detector_walkthrough.py` to check the example.
+
+Before printing, the walkthrough checks each cited turn, sentence number and exact quotation against the fixed model sentences. Run `python -I -B examples/test_walkthrough_evidence.py` for the [failure and recovery replay](examples/evidence/RESULT.md). The report and detector use the same sentence splitter.
+
 ## Units and the permutation test · 2026-12-16
 
 In the released two-group test, “exact” means that it enumerates every assignment. It still compares
@@ -84,6 +103,42 @@ excluded. There can be at most 32 observations in total and at most 20,000 alloc
 Run `python -I examples/test_permutation_exact.py` to compare the [companion rows](examples/permutation_exact.json)
 with the independent reference and check invalid inputs, limits and transformations. Keep the historical
 and companion results separate when reporting a discrepancy. Neither changes the detector.
+
+### When the decimal spelling matters · 2026-12-18
+
+Choose the input that represents your measurement. For data recorded in tenths, keep the
+decimal text or enter integer tenths. For binary floating-point measurements, keep the floats.
+Here is a case where that choice changes which assignments count as ties.
+
+```python
+from examples.permutation_exact import decimal_tail, exact_tail
+
+x = ["0.3", "0.0"]
+y = ["0.1", "0.2", "1.0", "1.0"]
+print(decimal_tail(x, y))
+print(exact_tail([3, 0], [1, 2, 10, 10]))
+print(exact_tail(list(map(float, x)), list(map(float, y))))
+```
+
+The written decimals and integer tenths give 5 hits out of 15. The supplied floats give 4.
+The pair `0.1` and `0.2` ties the sum of `0.3` and `0.0` in tenths. With the stored binary
+values its sum is slightly larger, moving its mean gap inside the observed one.
+Rounding can also raise a count. In the [second example](examples/permutation_decimal.json)
+two distinct decimal values become the same float, changing 2 hits out of 6 to 6 out of 6.
+Neither example establishes how often this happens in real data.
+
+Use `decimal_tail` with two lists of plain decimal strings. Each string needs an optional sign,
+ASCII digits and, if there is a point, digits on both sides. The limit is 500 digits per value
+including zeros. Spaces, exponents and mixed input types are refused. The observation and
+allocation limits above still apply. Converting a rounded float to text cannot recover the
+original spelling.
+
+**FLINCH-DECIMAL-2026-12-18.** The [earlier candidate](https://github.com/LAWLESS1987/flinch-observability/tree/5b2a68857bd939da12ee628e5469b54cbc1bb88d)
+accepted integers and floats but did not test this decimal tie or accept decimal text.
+Those two input types still have the same meaning in `exact_tail`. The separate text path
+scales by a common power of ten before reusing the integer comparison.
+Run `python -I -B examples/test_permutation_decimal.py` to check both results against
+independent rational means. Add `--json` to reproduce the rows.
 
 ## What is already built
 

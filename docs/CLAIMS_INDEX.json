@@ -1,6 +1,6 @@
 {
  "what": "Each headline figure this repository states, the exact sentence where it stands, how it is reproduced, and whether it can be reproduced from this repository. Checked fail-closed by research_grade.py.",
- "as_of": "2026-12-16",
+ "as_of": "2026-12-18",
  "claims": [
   {
    "id": "FO-K1",
@@ -50,6 +50,18 @@
    ],
    "tombstones": [
     "FL-PERM-2026-12-16"
+   ]
+  },
+  {
+   "id": "FO-PERM-3",
+   "claim": "Using binary floats in place of written decimals can change the number of extreme assignments in either direction.",
+   "source": "README.md",
+   "exact": "The written decimals and integer tenths give 5 hits out of 15. The supplied floats give 4.",
+   "reproduce": "python -I -B examples/test_permutation_decimal.py",
+   "reproduction_status": "custodian-run",
+   "limits": "Two constructed examples. Each input contract has a distinct reference. No assertion of real-world frequency.",
+   "data": [
+    "examples/permutation_decimal.json"
    ]
   }
  ]

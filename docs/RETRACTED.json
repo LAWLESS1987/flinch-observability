@@ -424,6 +424,26 @@
    "note": "The original text stands as written in git: commits 908111d and 3f09556, branch readme-as-published-2026-10-16."
   },
   {
+   "id": "FLINCH-BASELINE-2026-12-18",
+   "claim": "The first replay compared its initial report fingerprint with itself.",
+   "refuted_by": "examples/evidence/RESULT.md",
+   "truth": "Compare a new report to the separately archived baseline value. Keep the initial comparison only as history.",
+   "verbatim": [
+    "yield \"unchanged report\", guide.schema.sha256_obj(original), guide.schema.sha256_obj(original)"
+   ],
+   "patterns": [
+    "yield\\ \"unchanged\\ report\",\\ guide\\.schema\\.sha256_obj\\(original\\),\\ guide\\.schema\\.sha256_obj\\(original\\)"
+   ],
+   "allow": [
+    "docs/RETRACTED.json",
+    "examples/evidence/RESULT.md"
+   ],
+   "records": [
+    "examples/evidence/RESULT.md"
+   ],
+   "note": "Original replay on codex/flinch-self-comparison-as-written-2026-12-18. Independent of the missing sentence check."
+  },
+  {
    "id": "FL-PERM-2026-12-16",
    "claim": "Numerical limitation in the released exhaustive comparison. Enumeration is complete but this arithmetic can miscount ties and extremes.",
    "verbatim": [
