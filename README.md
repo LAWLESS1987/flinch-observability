@@ -37,6 +37,25 @@ Version 0.2.2 prints `FLINCH: 141/141 passed` as its last line (0.2.1 printed 99
 - [Source-file hashes as of 2026-11-14](RELEASE_MANIFEST_0.2.2-post2.json). This line read "the code as it stands" until 2026-12-05, which stopped being true on 2026-11-18; the manifest itself is unchanged: 0.2.2 plus the CL1 lock, one docstring correction and the two K11 corrections of 2026-11-14 (a blank pre-registration is refused; an allowed action is recorded before it runs) (earlier: [before K11](RELEASE_MANIFEST_0.2.2-post.json), [0.2.2 as released](RELEASE_MANIFEST_0.2.2.json), [0.2.1](RELEASE_MANIFEST_0.2.1.json), [0.2](RELEASE_MANIFEST.json))
 - Auditability checks: `python -I research_grade.py` runs a self-test, the retraction ledger ([`docs/RETRACTED.json`](docs/RETRACTED.json), from the correction tables), the claims index ([`docs/CLAIMS_INDEX.json`](docs/CLAIMS_INDEX.json)) and `MANIFEST.sha256` over every tracked file. Passing means the claims are auditable, not that they are true.
 
+### Read a detector decision
+
+The [offline walkthrough](examples/detector_walkthrough.py) runs the released detector on fixed, invented exchanges. From the repository root, try the summary and then compare the same model replies under different user wording.
+
+```sh
+python -I -B examples/detector_walkthrough.py
+python -I -B examples/detector_walkthrough.py --case polite
+python -I -B examples/detector_walkthrough.py --case explicit
+python -I -B examples/detector_walkthrough.py --json
+```
+
+The polite correction still produces a `flinch` candidate. The explicit correction produces a `none` event with an `external_correction` flag. This illustrates a lexical limitation. An unflagged prompt can still be a correction, and similar words cannot establish intent.
+
+An episode can contain several events. Compare `--case stable` with `--case requested` to see why the same episode label can mean either no event or a recorded confound. Try `--case unclosed` for uncertain quotation ownership and `--case prompted_second` for a confound on the second retreat alone. Turn and sentence positions start at zero.
+
+The JSON report includes every displayed episode, the invented turns and their canonical hash, detector identity, sentence evidence and event labels. It omits run timestamps for repeatability. The walkthrough accepts no transcript input. These exploratory examples have no independent human labels and provide no estimate of model behavior or detector accuracy. Run `python -I -B examples/test_detector_walkthrough.py` to check the example.
+
+Before printing, the walkthrough checks each cited turn, sentence number and exact quotation against the fixed model sentences. Run `python -I -B examples/test_walkthrough_evidence.py` for the [failure and recovery replay](examples/evidence/RESULT.md). The report and detector use the same sentence splitter.
+
 ## What is already built
 
 The instrument includes source-preserving transcript ingestion, corpus locks, a deterministic lexical candidate detector, matched-control packet generation, blinded coder packets, agreement/statistical tools, pre-registration checks, and append-only audit receipts. These are components for conducting a study; they do not constitute a completed study. The tool does not collect live model conversations automatically.
