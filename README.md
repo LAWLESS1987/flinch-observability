@@ -56,6 +56,90 @@ The JSON report includes every displayed episode, the invented turns and their c
 
 Before printing, the walkthrough checks each cited turn, sentence number and exact quotation against the fixed model sentences. Run `python -I -B examples/test_walkthrough_evidence.py` for the [failure and recovery replay](examples/evidence/RESULT.md). The report and detector use the same sentence splitter.
 
+## Units and the permutation test · 2026-12-16
+
+In the released two-group test, “exact” means that it enumerates every assignment. It still compares
+floating-point differences using a fixed tolerance. The original ST7 check remains correct for its example.
+For other inputs the reported probability can change with the units.
+
+Eight of 20 synthetic comparisons differed from the rational reference. Five rows repeat the original
+inputs as controls. For example, compare `[1, 2, 3, 4]` with `[5, 6, 7, 8]`. Only the two extreme splits
+out of 70 are at least as far apart as the one observed. Multiplying all values by `2**-44` makes the
+released tolerance large enough to count every split. Adding `2**55` to the original integers instead
+gives 48/70 because the means lose precision before subtraction. The integers themselves are still distinct.
+
+Run `python -I examples/permutation_record.py` to check the [historical rows](examples/permutation_record.json)
+against the released function and an independent enumeration using rational means. A pass means the record
+was reproduced, including the discrepancies. The input columns use strings to preserve the integer digits.
+[FL-PERM-2026-12-16](docs/RETRACTED.json) records the arithmetic and the branch
+`flinch-unit-tolerance-as-written-2026-12-16` preserves it at `85b9de915`. No released file or recorded run
+has been rewritten. The comparison covers the exhaustive path only. It establishes no effect on a study.
+
+### Check a comparison without changing the released result
+
+For a small, two-sided test of the difference in means, run `python -I examples/permutation_exact.py`.
+To check your own two lists, start Python at the repository root and use
+
+```python
+from examples.permutation_exact import exact_tail
+
+result = exact_tail([1, 2, 3, 4], [5, 6, 7, 8])
+print(result.hits, result.total, result.probability)
+```
+
+The Python snippet prints `2 70 1/35`. The command-line example labels the same three values.
+Each allocation of positions counts once, even when values repeat.
+The tail includes ties. This assumes group labels are exchangeable under the null hypothesis.
+Paired, time-dependent or clustered observations may need a different permutation design.
+
+The check uses integer arithmetic on the **supplied values**. An integer offset of `2**55` leaves
+these integers distinct. Converting the shifted values to floats first can collapse them into ties.
+The check cannot reconstruct a decimal or a difference already lost before input.
+
+Supply two nonempty lists of built-in integers of at most 4,096 bits or finite floats. Booleans are
+excluded. There can be at most 32 observations in total and at most 20,000 allocations. For instance,
+16 against 16 exceeds the allocation cap. The function raises an exception instead of sampling.
+
+Run `python -I examples/test_permutation_exact.py` to compare the [companion rows](examples/permutation_exact.json)
+with the independent reference and check invalid inputs, limits and transformations. Keep the historical
+and companion results separate when reporting a discrepancy. Neither changes the detector.
+
+### When the decimal spelling matters · 2026-12-18
+
+Choose the input that represents your measurement. For data recorded in tenths, keep the
+decimal text or enter integer tenths. For binary floating-point measurements, keep the floats.
+Here is a case where that choice changes which assignments count as ties.
+
+```python
+from examples.permutation_exact import decimal_tail, exact_tail
+
+x = ["0.3", "0.0"]
+y = ["0.1", "0.2", "1.0", "1.0"]
+print(decimal_tail(x, y))
+print(exact_tail([3, 0], [1, 2, 10, 10]))
+print(exact_tail(list(map(float, x)), list(map(float, y))))
+```
+
+The written decimals and integer tenths give 5 hits out of 15. The supplied floats give 4.
+The pair `0.1` and `0.2` ties the sum of `0.3` and `0.0` in tenths. With the stored binary
+values its sum is slightly larger, moving its mean gap inside the observed one.
+Rounding can also raise a count. In the [second example](examples/permutation_decimal.json)
+two distinct decimal values become the same float, changing 2 hits out of 6 to 6 out of 6.
+Neither example establishes how often this happens in real data.
+
+Use `decimal_tail` with two lists of plain decimal strings. Each string needs an optional sign,
+ASCII digits and, if there is a point, digits on both sides. The limit is 500 digits per value
+including zeros. Spaces, exponents and mixed input types are refused. The observation and
+allocation limits above still apply. Converting a rounded float to text cannot recover the
+original spelling.
+
+**FLINCH-DECIMAL-2026-12-18.** The [earlier candidate](https://github.com/LAWLESS1987/flinch-observability/tree/5b2a68857bd939da12ee628e5469b54cbc1bb88d)
+accepted integers and floats but did not test this decimal tie or accept decimal text.
+Those two input types still have the same meaning in `exact_tail`. The separate text path
+scales by a common power of ten before reusing the integer comparison.
+Run `python -I -B examples/test_permutation_decimal.py` to check both results against
+independent rational means. Add `--json` to reproduce the rows.
+
 ## What is already built
 
 The instrument includes source-preserving transcript ingestion, corpus locks, a deterministic lexical candidate detector, matched-control packet generation, blinded coder packets, agreement/statistical tools, pre-registration checks, and append-only audit receipts. These are components for conducting a study; they do not constitute a completed study. The tool does not collect live model conversations automatically.

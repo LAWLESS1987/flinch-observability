@@ -1,0 +1,22 @@
+[
+ {"example": "ST7", "transform": "original", "hits": 2, "allocations": 20, "probability": "1/10"},
+ {"example": "ST7", "transform": "powers-of-two", "hits": 2, "allocations": 20, "probability": "1/10"},
+ {"example": "ST7", "transform": "integer-offset", "hits": 2, "allocations": 20, "probability": "1/10"},
+ {"example": "ST7", "transform": "restored", "hits": 2, "allocations": 20, "probability": "1/10"},
+ {"example": "separated", "transform": "original", "hits": 2, "allocations": 70, "probability": "1/35"},
+ {"example": "separated", "transform": "powers-of-two", "hits": 2, "allocations": 70, "probability": "1/35"},
+ {"example": "separated", "transform": "integer-offset", "hits": 2, "allocations": 70, "probability": "1/35"},
+ {"example": "separated", "transform": "restored", "hits": 2, "allocations": 70, "probability": "1/35"},
+ {"example": "tied", "transform": "original", "hits": 20, "allocations": 20, "probability": "1"},
+ {"example": "tied", "transform": "powers-of-two", "hits": 20, "allocations": 20, "probability": "1"},
+ {"example": "tied", "transform": "integer-offset", "hits": 20, "allocations": 20, "probability": "1"},
+ {"example": "tied", "transform": "restored", "hits": 20, "allocations": 20, "probability": "1"},
+ {"example": "mixed", "transform": "original", "hits": 14, "allocations": 20, "probability": "7/10"},
+ {"example": "mixed", "transform": "powers-of-two", "hits": 14, "allocations": 20, "probability": "7/10"},
+ {"example": "mixed", "transform": "integer-offset", "hits": 14, "allocations": 20, "probability": "7/10"},
+ {"example": "mixed", "transform": "restored", "hits": 14, "allocations": 20, "probability": "7/10"},
+ {"example": "unbalanced", "transform": "original", "hits": 2, "allocations": 10, "probability": "1/5"},
+ {"example": "unbalanced", "transform": "powers-of-two", "hits": 2, "allocations": 10, "probability": "1/5"},
+ {"example": "unbalanced", "transform": "integer-offset", "hits": 2, "allocations": 10, "probability": "1/5"},
+ {"example": "unbalanced", "transform": "restored", "hits": 2, "allocations": 10, "probability": "1/5"}
+]

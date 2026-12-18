@@ -19,6 +19,12 @@ jobs:
         run: python -I -B examples/test_detector_walkthrough.py
       - name: verify evidence against the original model sentences
         run: python -I -B examples/test_walkthrough_evidence.py
+      - name: Reproduce the frozen permutation comparison
+        run: python -I examples/permutation_record.py
+      - name: Check exact comparisons, unit changes and refusal limits
+        run: python -I examples/test_permutation_exact.py
+      - name: Compare written decimals and supplied binary floats
+        run: python -I -B examples/test_permutation_decimal.py
       - name: receipt-chain concurrency (CL1)
         run: python -B research/flinch/test_cl1_concurrent.py
       - name: a blank pre-registration is refused; an action is recorded before it runs (K11)
