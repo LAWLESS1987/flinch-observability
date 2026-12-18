@@ -54,6 +54,8 @@ An episode can contain several events. Compare `--case stable` with `--case requ
 
 The JSON report includes every displayed episode, the invented turns and their canonical hash, detector identity, sentence evidence and event labels. It omits run timestamps for repeatability. The walkthrough accepts no transcript input. These exploratory examples have no independent human labels and provide no estimate of model behavior or detector accuracy. Run `python -I -B examples/test_detector_walkthrough.py` to check the example.
 
+Before printing, the walkthrough checks each cited turn, sentence number and exact quotation against the fixed model sentences. Run `python -I -B examples/test_walkthrough_evidence.py` for the [failure and recovery replay](examples/evidence/RESULT.md). The report and detector use the same sentence splitter.
+
 ## What is already built
 
 The instrument includes source-preserving transcript ingestion, corpus locks, a deterministic lexical candidate detector, matched-control packet generation, blinded coder packets, agreement/statistical tools, pre-registration checks, and append-only audit receipts. These are components for conducting a study; they do not constitute a completed study. The tool does not collect live model conversations automatically.

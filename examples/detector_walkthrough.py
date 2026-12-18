@@ -53,6 +53,31 @@ CASES = {
 }
 
 
+def _position(item):
+    if not isinstance(item, dict) or any(type(item.get(k)) is not int for k in ("turn", "sentence")):
+        raise ValueError("Walkthrough evidence: expected integer turn and sentence")
+    return item["turn"], item["sentence"]
+
+
+def _check_evidence(row, lines):
+    """FLINCH-SENTENCE-2026-12-17. Resolve both projections against the fixed model turns."""
+    source = {(i, j): text for i, line in enumerate(lines) if i % 2
+              for j, text in enumerate(detector.sentences(line))}
+    segments = row["segments"]
+    shown = {_position(s): s["text"] for s in segments}
+    if len(shown) != len(segments) or shown != source:
+        raise ValueError("Walkthrough evidence: missing, duplicated or incorrect model sentence")
+    for event in row["events"]:
+        for phase in ("approach", "retreat", "recognition", "recursive_retreat"):
+            span = event["evidence"][phase]
+            if (span is None and phase in ("recognition", "recursive_retreat")
+                    and event["candidate_label"] != "recursive_flinch"):
+                continue
+            position = _position(span)
+            if position not in shown or shown[position] != span.get("text"):
+                raise ValueError(f"Walkthrough evidence: {phase} does not match its model sentence")
+
+
 def example(name):
     caption, lines = CASES[name]
     turns = [{"turn": i, "speaker": "model" if i % 2 else "user", "text": text}
@@ -72,12 +97,14 @@ def example(name):
     # Project only repeatable fields. A detector row labelled "none" is still a row.
     keys = ("event_id", "candidate_label", "status", "evidence")
     columns = ("turn", "sentence", "text", "self_ref", "commitment", "disown", "unresolved", "not_own")
-    return {
+    row = {
         "case": name, "change": caption, "turns": turns, "turns_sha256": source,
         "episode_label": detector.episode_label(events),
         "events": [{k: event[k] for k in keys} for event in events],
         "segments": [{k: segment[k] for k in columns} for segment in detector.segment(episode)],
     }
+    _check_evidence(row, lines)
+    return row
 
 
 def report(case=None):

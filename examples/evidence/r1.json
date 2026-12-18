@@ -1,0 +1,12 @@
+{
+ "id": "FLINCH-BASELINE-2026-12-18",
+ "before": [
+  "FAIL  R1.FLINCH-BASELINE-2026-12-18.C no file restates it without citing FLINCH-BASELINE-2026-12-18 within 10 lines  -- ['examples/baseline_probe.py:1']"
+ ],
+ "retirement": [
+  "FLINCH-BASELINE-2026-12-18 81d793c70466f4a52ce8a50b3601d402a39c5f5f38eac31ed116adc2c33530f1 verified"
+ ],
+ "after": [
+  "ok    R1.FLINCH-BASELINE-2026-12-18.C no file restates it without citing FLINCH-BASELINE-2026-12-18 within 10 lines"
+ ]
+}

@@ -17,6 +17,8 @@ jobs:
         run: python -B research/flinch/test_flinch.py
       - name: offline detector walkthrough
         run: python -I -B examples/test_detector_walkthrough.py
+      - name: verify evidence against the original model sentences
+        run: python -I -B examples/test_walkthrough_evidence.py
       - name: receipt-chain concurrency (CL1)
         run: python -B research/flinch/test_cl1_concurrent.py
       - name: a blank pre-registration is refused; an action is recorded before it runs (K11)
