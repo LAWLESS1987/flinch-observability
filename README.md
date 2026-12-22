@@ -183,7 +183,7 @@ The broker component checks declared capabilities for actions routed through it.
 
 The original implementation and fixtures were authored by Claude; the public packaging and fresh synthetic-suite verification were prepared by ChatGPT/Codex at Lawrence Moskowski's request. Model-generated fixtures are not independent human labels.
 
-Licensing beyond GitHub's standard public-repository permissions has not been specified in this release. Contact the owner before other redistribution or reuse requiring additional permission.
+Licensed under Apache-2.0; see [LICENSE](LICENSE). (Corrected 2026-12-22: this line said licensing had not been specified.)
 
 
 ---
